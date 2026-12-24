@@ -1,0 +1,42 @@
+---
+import Story from '../Story.astro'
+import city from '../pasadena.svg?raw'
+import {source} from '../records.js'
+---
+<Story slug="diana" description="Diana Moses Gomez trained the teachers who mentored new teachers at Pasadena ISD. Her 2025 letter to the Texas Legislature takes us back to Quemado Valley.">
+  <Fragment slot="heading">A note from<br/><i>Pasadena</i></Fragment>
+  <div slot="art" class="city" set:html={city}/>
+  <Fragment slot="index">
+    <a href="#home">Two hometowns</a>
+    <a href="#mentors">The first two years</a>
+    <a href="#lesson">After a lesson</a>
+    <a href="#letter">The letter</a>
+  </Fragment>
+  <section id="home">
+    <p>At the bottom of her letter to the Texas Legislature, Diana Gomez added a note about home.</p>
+    <p>The city under her name was Pasadena. The land she was worried about lay hundreds of miles away in Maverick County, on the Mexican border. She wanted the committee considering House Bill 74 to know why she had a stake in what happened there. She owned land and paid taxes in Quemado Valley. She’d been born in Eagle Pass, graduated from Eagle Pass High School and grown up on a pecan farm about a mile from the Rio Grande.</p>
+    <p>Her parents, Amelia and Abdalla Moses, raised six children in Quemado Valley. Abdalla taught school and farmed. Diana and her twin sister, Deania, both went into education. So did their sister Lilia. Deania and Lilia taught in Eagle Pass. Diana made her home in Pasadena, where one of her jobs was to teach experienced teachers how to help a beginner.</p>
+  </section>
+  <section id="mentors">
+    <h2>The first two years</h2>
+    <p>In June 2009, the Pasadena school board had a chance to spend up to $26,000 on training. The Texas Education Agency would pay the bill. A trustee named Nelda Sullivan wanted to know how the district had heard about a program at the University of California, Santa Cruz.</p>
+    <p>The minutes give Pam Grossman’s answer.</p>
+    <blockquote>“Ms. Pam Grossman explained that Diana Gomez researched it and brought it forward.”</blockquote>
+    <p>Pasadena was hiring people who had taken quite different routes to the classroom. Some had gone through a university’s teacher preparation program. Others had come in through alternative certification. A new hire might have years of work behind her and still be looking at her first year in charge of a classroom. The district paired beginners with colleagues who knew the work.</p>
+    <p>That arrangement left a question for the district. A teacher who can tell, halfway through a lesson, that she needs to change course may find it hard to tell anybody else how she knew. How could she help a new teacher learn to see it, too?</p>
+    <p>Diana worked with the people on the experienced side of that partnership. She was a master mentor. The mentors she trained worked one on one with new teachers. The program she’d found at the New Teacher Center extended the training to the other adults a beginner would count on, including school administrators and the people responsible for alternative certification. The district wanted that support in place through a teacher’s second year.</p>
+    <p>Six trustees voted for the contract that evening. Nobody voted against it.</p>
+  </section>
+  <section id="lesson">
+    <h2>After a lesson</h2>
+    <p>By 2013, the district directory listed Diana as mentor coordinator. The next summer her name appeared alongside Pam Grossman’s on a proposal to keep the New Teacher Center’s materials available at every campus. A program that had begun with grant money was now part of the district’s plans for another class of new hires.</p>
+    <p>Pasadena’s handbook gives a good idea of what the two teachers had to talk about. They could start with the lesson as the teacher had planned it, then go back over what had actually happened. The mentor gave specific feedback on both. They kept a written record so that the next time they sat down together they could pick up where they’d left off.</p>
+    <p>At the end of those instructions, in the handbook for the 2017–18 school year, the district told anyone who had questions about mentoring to get in touch with Diana Gomez.</p>
+  </section>
+  <section id="letter">
+    <h2>The rest of the letter</h2>
+    <p>Diana has retired from Pasadena ISD. She still has land in Quemado Valley, and she and her brother Henry have stayed involved in the affairs of the water district their father once led.</p>
+    <p>In her <a href={source('hearing',5)}>comments to the Legislature</a>, she described three years in which farmers couldn’t get enough water to plant or irrigate. People had lost orchards. Some had to haul water home for their own use. Puerto Verde planned to build about 300 houses twelve miles south of Quemado. On the next page she put her question to the committee.</p>
+    <blockquote><a href="/water/#puerto-verde">“Where is Puerto Verde going to obtain water?”</a></blockquote>
+  </section>
+</Story>

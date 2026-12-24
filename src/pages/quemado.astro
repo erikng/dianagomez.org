@@ -1,0 +1,67 @@
+---
+import Layout from '../Layout.astro'
+import valley from '../quemado.svg?raw'
+const roads = [
+  ['amelia','Amelia Road','Amelia Moses','Amelia and Abdalla raised six children at Moses Pecan Farm. When their youngest, Alia, remembered the women in her family who had studied at Texas Woman’s University, she made sure to include her mother. Amelia earned three credit hours there when she got her GED.','Amelia’s flowers','/family/'],
+  ['abdalla','Abdalla Road','Abdalla Moses','Abdalla taught school, grew pecans and served on the water board for nineteen years. In July 2018 his family joined the valley’s farmers and district employees for the dedication of the Abdalla Moses Complex. His son Henry would win a seat on that same board four years later.','Who gets the water?','/water/'],
+  ['moses','Moses Road','Henry and Lilia','Diana’s grandfather worked cattle on the Pampas in Argentina before traveling north through Mexico, where he met Lilia De Leon. They married and crossed into Texas. In the county records she’s Lilia, sometimes Lelia. Her grandchildren called her Abuelita Lilia.','Moses Pecan Farm','/farm/']
+]
+---
+<Layout slug="quemado" title="Quemado Valley" description="Amelia Road, Abdalla Road and Moses Road in Quemado Valley, Maverick County, Texas.">
+  <div class="map-page">
+    <div class="atlas" set:html={valley}/>
+    <div class="legend">
+      <p class="dateline">Maverick County, Texas</p>
+      <h1>Quemado <i>Valley</i></h1>
+      <div class="relatives">
+        {roads.map(([id,road,name,text,next,url],i)=>(
+          <details id={id} name="roads" open={i===0}>
+            <summary aria-label={name+' · '+road}>{name}</summary>
+            <p>{text}</p>
+            <a class="start" href={url}>{next} <span aria-hidden="true">⟶</span></a>
+          </details>
+        ))}
+      </div>
+    </div>
+  </div>
+<script>
+  const details=[...document.querySelectorAll('.relatives details')]
+  const map=document.querySelector('.atlas')
+  function select(key,keyboard=false){
+    const entry=details.find(e=>e.id===key)
+    if(!entry)return
+    entry.open=true
+    if(keyboard)entry.querySelector('summary').focus({preventScroll:true})
+    const rect=entry.getBoundingClientRect()
+    if(rect.bottom>innerHeight || rect.top<0)entry.scrollIntoView({block:'nearest'})
+  }
+  function paint(){
+    const current=details.find(e=>e.open)
+    for(const el of map.querySelectorAll('.way,.trace')){
+      const active=current && el.classList.contains(current.id)
+      el.classList.toggle('active',!!active)
+      if(el.matches('.way')) {
+        if(active)el.setAttribute('aria-current','true')
+        else el.removeAttribute('aria-current')
+      }
+    }
+  }
+  for(const anchor of map.querySelectorAll('a.way')){
+    anchor.addEventListener('click',e=>{
+      if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
+      e.preventDefault()
+      const hash=anchor.getAttribute('href')
+      if(location.hash!==hash)history.pushState(null,'',hash)
+      select(hash.slice(1),e.detail===0)
+      paint()
+    })
+  }
+  for(const item of details)item.addEventListener('toggle',()=>{
+    paint()
+    if(item.open && location.hash && location.hash!=='#'+item.id)history.replaceState(null,'','#'+item.id)
+  })
+  addEventListener('hashchange',()=>select(location.hash.slice(1)||'amelia'))
+  if(location.hash)select(location.hash.slice(1))
+  paint()
+</script>
+</Layout>

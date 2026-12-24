@@ -1,0 +1,40 @@
+---
+import Story from '../Story.astro'
+import {source} from '../records.js'
+import {Image} from 'astro:assets'
+import plate from '../branch.png'
+---
+<Story slug="farm" description="Henry Moses, Abuelita Lilia and the family’s journey through Argentina, Mexico and Carrizo Springs to the pecan orchards of Quemado Valley, Texas.">
+  <Fragment slot="heading">Moses<br/><i>Pecan Farm</i></Fragment>
+  <img slot="art" class="landscape" src="/grove.webp" alt="" width="2400" height="800"/>
+  <Fragment slot="index">
+    <a href="#lilia">Abuelita Lilia</a>
+    <a href="#valley">The valley</a>
+    <a href="#pecan">Inside a pecan</a>
+  </Fragment>
+  <section id="lilia">
+    <p>Diana’s brother Henry Moses flew for the Border Patrol out of Del Rio. The Henry Moses he was named for worked cattle on the Pampas of Argentina.</p>
+    <p>In the story Diana’s family tells, the older Henry was seventeen when he came through Ellis Island in the early 1900s. The family traces the surname Moses to the trouble people had spelling his Arabic name in English. From New York he eventually made his way to Argentina, where he found work as a cowboy. On the way back he came through Mexico.</p>
+    <p>There he met the woman Diana would call <i>Abuelita Lilia</i>. They married, crossed into Texas and made a home in Carrizo Springs. Lilia was the name she used on the Texas side of the border. Her name turns up in the county records under several spellings.</p>
+    <p>In the <a href={source('history')}>Dimmit County birth index</a>, the entry for their eldest son, Abdalla, gives his parents’ names as Hamid Moses and Lelia De Leon. That was in 1928. Two years later, when Kamel was born, they appear as Henry Moses and Lilia De Leon. For Alea, in 1932, her mother’s last name runs together as Delion. By the time Betty was born in 1934, Lilia had her middle initial in the record, too.</p>
+    <p>The family eventually left Carrizo Springs for Quemado Valley. In the years those children were small, the prospects for making a living there had changed considerably.</p>
+  </section>
+  <section id="valley">
+    <h2>Water comes to Quemado</h2>
+    <p>Some of the first farmers in the valley came south from the Texas Panhandle to get away from a drought. They found good land close to the Rio Grande. Getting the river water out to the farms took the better part of half a century.</p>
+    <p>A rancher named Patrick Thomson had worked out a way to let gravity carry the water. In 1889 he got three miles of canal dug before the money ran out. Years later, W. A. Fitch and his son, the county judge, helped revive the project. The new water district raised more than four million dollars through bonds. In April 1932 water began to run through the canal.</p>
+    <p>Quemado already had a school. Back in 1897, one teacher had been responsible for all thirty children. By 1936 there were five grocery stores in town, along with a community canning plant and a platform where growers could load their vegetables for market. The post office had opened two years earlier. Decades later, it was still a good place to get word to farmers about a meeting of the water district.</p>
+    <p>Abdalla grew up to farm in the valley. He and Amelia raised their six children at Moses Pecan Farm. From the farm to the Rio Grande was about a mile. The water the family needed for the trees began its trip to Quemado much farther upstream.</p>
+  </section>
+  <section id="pecan">
+    <h2>Inside a pecan</h2>
+    <figure class="botanical">
+      <Image src={plate} alt="An 1812 botanical plate of a pecan branch. Pairs of narrow leaflets line a long stem. Below them are a green husk, a nut and a cross section." width={610} quality={86}/>
+      <img src="/pecans.jpg" alt="Ellen Isham Schutt painted five varieties of pecan whole, in cross section and shelled." width="451" height="675" loading="lazy"/>
+    </figure>
+    <p>A pecan can reach its full size before there’s much inside it to eat. Early in the season the nut grows to fit the space inside the green husk. For a while, much of what’s inside the shell is liquid. By the time the shell hardens, the tree still has to fill it.</p>
+    <p>The leaves supply the sugars that go into making the kernel. As the kernel fills out, it takes on the folds that make two pecan halves so easy to recognize. At maturity the husk opens along its seams. A grower can pick up two nuts that look much the same in the shell and find, on cracking them, that one has filled beautifully and the other hardly at all.</p>
+    <p>In a dry year a tree can drop its crop to stay alive. A dry autumn can cost it part of the next year’s crop, too. A farmer who loses the tree has lost years of growing time.</p>
+    <p>When Diana wrote to Austin about the drought in Maverick County, she made a distinction that anyone who has tended pecan trees would understand. Her neighbors had lost crops. They’d also lost orchards.</p>
+  </section>
+</Story>

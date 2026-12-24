@@ -1,0 +1,41 @@
+.quemado{--red:var(--accent);--paper:var(--page)}
+.map-page{display:flex;align-items:stretch;position:relative;isolation:isolate;min-height:calc(100svh - var(--nav))}
+.map-page .atlas{position:absolute;z-index:0;inset:0 0 0 39%;background:#f1e5c9;mask-image:linear-gradient(90deg,transparent,#000 14%);overflow:hidden}
+.map-page .county{position:absolute;top:50%;left:50%;display:block;overflow:visible;width:min(100%,110svh);height:auto;translate:-50% -50%}
+.legend{flex:none;margin:auto 0 auto var(--side);z-index:1;width:min(37vw,625px);padding:50px 0}
+.legend h1{font-size:clamp(65px,min(7.4vw,12svh),132px);max-width:6em;margin: .38em 0 .42em;line-height:.85}
+.relatives{border-top:1px solid var(--line)}
+.relatives details{border-bottom:1px solid var(--line);scroll-margin-top:19px}
+.relatives summary{font-size:clamp(26px,2.47vw,44px);padding:.5em 0;line-height:1.06}
+.relatives summary:hover,.relatives [open] summary{color:var(--accent)}
+.relatives p{font:425 clamp(19px,1.54vw,25px)/1.36 var(--serif);letter-spacing:-.01em;text-wrap:pretty}
+.relatives .start{margin:1.24em 0 1.5em;font-size:clamp(15px,1.11vw,20px)}
+.geo-text{font:560 31px var(--serif);letter-spacing:-.035em;fill:var(--ink);stroke:#f8f0d6;stroke-width:5px;paint-order:stroke;stroke-linejoin:round}
+.town{font-size:40px;font-weight:590}
+.canal-name,.river-name{font-size:25px;font-style:italic;font-weight:480}
+.river-name{font-size:30px}
+.region{font:500 16px Mono,monospace;letter-spacing:4px;stroke:none}
+.way{pointer-events:all;cursor:pointer;color:var(--red)}
+.way text{fill:currentColor;font-weight:630}
+.trace{color:#b44318}
+.way:focus-visible{outline:none}
+.way:is(:hover,:focus-visible,.active) .pin{fill:var(--red);stroke:var(--paper);stroke-width:3px}
+.way:is(:hover,:focus-visible,.active) .plus{stroke:var(--paper)}
+.way:is(:hover,:focus-visible,.active) text{text-decoration:underline}
+.trace.active{color:#802404}
+.trace.active use:last-child{stroke-width:8}
+@media(max-width:1100px){
+  .geo-text{font-size:35px}
+  .river-name,.canal-name{font-size:27px}
+}
+@media(max-width:840px),(max-aspect-ratio:9/10){
+  .map-page{display:block}
+  .map-page .atlas{position:relative;inset:auto;height:clamp(212px,min(38svh,68vw),480px);width:100%;mask-image:linear-gradient(#000 91%,transparent)}
+  .map-page .county{width:min(100%,63svh,775px)}
+  .map-page .legend{padding:36px 0 56px;width:min(90%,660px);margin:auto}
+  .map-page .legend h1{max-width:none;font-size:clamp(44px,11.5vw,80px);margin-bottom:.6em}
+  .map-page .way text{font-size:35px;stroke-width:6px}
+  .map-page .town{font-size:46px}
+  .map-page .compass{display:none}
+  .map-page .region{font-size:19px}
+}

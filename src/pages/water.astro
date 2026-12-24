@@ -1,0 +1,64 @@
+---
+import Story from '../Story.astro'
+import map from '../quemado.svg?raw'
+import {source} from '../records.js'
+const defs=map.slice(map.indexOf('<defs>'),map.indexOf('</defs>')+7)
+---
+<Story slug="water" description="Abdalla and Henry Moses on the Maverick County water board, the drought on the family’s pecan farm and Diana Gomez and Lilia Moses on Puerto Verde.">
+  <Fragment slot="heading">Who gets<br/><i>the water?</i></Fragment>
+  <svg slot="art" class="blue" viewBox="-20 117 860 670" fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <Fragment set:html={defs}/>
+    <use href="#geo-local" stroke="#f1d8b2" stroke-width="1.5" opacity=".27"/>
+    <use href="#geo-hwy" stroke="#f1d8b2" stroke-width="2" opacity=".63"/>
+    {[90,75,65,48,38].map(w=><use href="#geo-river" stroke="#b9e2c9" opacity=".06" stroke-width={w}/>)}
+    <use href="#geo-river" stroke="#87c6bd" stroke-width="22"/>
+    <use href="#geo-river" stroke="#10535a" stroke-width="14"/>
+    <use href="#geo-river" stroke="#cef0d8" stroke-width="2" stroke-dasharray="21 22 6 9" class="current"/>
+    <use href="#geo-canals" stroke="#7acac0" stroke-width="2.5"/>
+    <use href="#geo-maincanal" stroke="#cbdfce" stroke-width="7"/>
+    <use href="#geo-maincanal" stroke="#136671" stroke-width="3.9"/>
+    <use href="#geo-maincanal" stroke="#fff4c9" stroke-width="2.2" stroke-dasharray="8 12 26 26" class="current"/>
+    <circle cx="384" cy="337" r="10" fill="#fcd38e"/>
+    <text x="407" y="349">Quemado</text>
+    <text x="108" y="475" transform="rotate(45 108 475)">Rio Grande</text>
+    <text x="666" y="288" transform="rotate(73 666 288)" class="canal-label">Maverick County Canal</text>
+  </svg>
+  <Fragment slot="index">
+    <a href="#gates">The head gates</a>
+    <a href="#post-office">The post office</a>
+    <a href="#henry">Three months</a>
+    <a href="#puerto-verde">Puerto Verde</a>
+    <a href="#decision">Two decisions</a>
+  </Fragment>
+  <section id="gates">
+    <p>It’s possible to live a mile from the Rio Grande and have to haul water home. In the spring of 2025 Diana Gomez told Texas lawmakers that people in Quemado Valley were doing just that.</p>
+    <p>The river runs close to the farm where Diana grew up. The gates that admit water to the valley’s irrigation system are about eighteen miles northwest of Quemado, in the next county. Once the water comes through those gates, gravity takes it the rest of the way.</p>
+    <p>By 2004 the district had about ninety miles of main canals and another 450 miles of smaller channels and farm ditches. It could send surplus water through a hydroelectric plant and back into the Rio Grande.</p>
+    <p>Diana’s father, Abdalla Moses, spent nineteen years on the board of Maverick County Water Control and Improvement District No. 1. He served terms as vice president and president. His family’s pecan trees depended on the system he helped run.</p>
+  </section>
+  <section id="post-office">
+    <h2>At the Quemado post office</h2>
+    <p>In 2003, Texas A&amp;M researchers tested two of the district’s canals. One had a concrete lining. The other, known to the district as 8E, was bare earth. In a single mile of 8E, the researchers estimated, the district was losing enough water each year to cover 811 acres a foot deep. Even the concrete channel lost water, though at less than a third of that rate.</p>
+    <p>The district proposed lining 4.7 miles of canal, replacing eighteen leaky gates, repairing a dozen more and putting in ten new meters.</p>
+    <p>Abdalla Moses and four other board members served on the steering committee. They took the plan to groups including the Quemado Citizens Group and the Migrant Council. Growers and landowners got a bilingual fact sheet in the mail. Anyone stopping for mail at the Quemado post office could read it there, too.</p>
+    <p>The district held two public meetings in October and two more in December. Fifteen years later, on July 3, 2018, about 175 people gathered for the dedication of the Abdalla Moses Complex. His family singled out two groups of people he’d have wanted to thank himself. One was the farmers of Quemado Valley. The other was the people who worked for the district.</p>
+  </section>
+  <section id="henry">
+    <h2>Three months</h2>
+    <p>By June 2022, Abdalla’s son Henry had won a seat on the board. At a meeting about an emergency water plan, board president Randy Edwards gave the district about three months of operation at the restrictions then in force.</p>
+    <p>A former president of the board suggested that the state might be giving the district less water than its share. Henry asked what proof he had. The former president recalled watching the allocations drop during his own time on the board. The <a href={source('water')}>local reporter covering the meeting</a> took the question to the Texas Commission on Environmental Quality and was still waiting for an answer when the story went to press.</p>
+  </section>
+  <section id="puerto-verde">
+    <h2>Puerto Verde</h2>
+    <p>Three years later, Diana had a question about water for a different group of officials. The Texas House was considering a bill to create a port authority for Puerto Verde. Backers wanted a new freight crossing between Maverick County and Coahuila to take some of the traffic out of Eagle Pass. The plans also called for homes. Diana had read about a development of roughly 300 houses twelve miles south of Quemado.</p>
+    <blockquote>“Where is Puerto Verde going to obtain water?”</blockquote>
+    <p>In her <a href={source('hearing',5)}>written comments</a>, she described farmers who couldn’t irrigate and cattle owners who had to choose between selling livestock and paying to bring in feed. Her own family grew pecans. They had land in the valley and paid taxes there. She wanted the people who lived with those shortages to have time to study the proposal and respond before the Legislature went ahead.</p>
+    <p>Diana had something to say about how people were supposed to find out, too. A notice buried in the back pages of a paper could easily escape a reader. A notice on a courthouse bulletin board stood a better chance of reaching somebody who already had business at the courthouse. Her father’s committee, working on a much smaller project, had put the news where people picked up their mail.</p>
+  </section>
+  <section id="decision">
+    <h2>In Austin and Washington</h2>
+    <p>On May 5, 2025, two letters of objection arrived in the federal proceeding over the Green Eagle Railroad. One came from <a href={source('lilia')}>Lilia Moses in Quemado</a>. The other came from <a href={source('diana')}>Diana Gomez in Pasadena</a>. The sisters had written separately. Lilia questioned how a county already short of water could supply a project that large. Diana wrote about the wells going dry.</p>
+    <p>In Austin, the Texas House passed House Bill 74 on May 8. The Senate referred it to the Transportation Committee four days later. That was the last action on the bill that session.</p>
+    <p>The railroad went through a separate federal review. On April 22, 2026, the Surface Transportation Board <a href={source('decision')}>authorized a 1.3-mile rail line</a> on the southern route, with environmental conditions. Its decision concerned the short stretch of track between the border and the existing rail network. The question Diana asked about water for the houses remained a matter for the people planning to build them.</p>
+  </section>
+</Story>

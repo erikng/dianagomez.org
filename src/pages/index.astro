@@ -1,116 +1,20 @@
 ---
-import '../site.css'
-import valley from '../quemado.svg?raw'
-import town from '../pasadena.svg?raw'
-const letter='https://capitol.texas.gov/tlodocs/89R/publiccomments/Meetings/C4732025040908001/InputItems/1c1f3060-d33e-46f2-8436-f43049c35c40.pdf'
-const sources=[
-  ['Diana’s comments on House Bill 74, pages 5 and 6',letter+'#page=5'],
-  ['Pasadena ISD board minutes, July 28, 2009','https://pisd.ss4.sharpschool.com/common/pages/DisplayFile.aspx?itemId=215493#page=51'],
-  ['Pasadena ISD board agenda, August 19, 2014','https://pisd.ss4.sharpschool.com/common/pages/DisplayFile.aspx?itemId=3903186#page=87'],
-  ['Pasadena ISD employee handbook, 2017 to 2018','https://cdnsm5-ss4.sharpschool.com/UserFiles/Servers/Server_80688/File/Departments/STAFF%20pg/EmployeeHandbook_2017-2018.pdf#page=17']
-]
+import Layout from '../Layout.astro'
 ---
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8"/>
-  <meta name="viewport" content="width=device-width,initial-scale=1"/>
-  <title>Diana Moses Gomez | Quemado Valley and Pasadena, Texas</title>
-  <meta name="description" content="Diana Moses Gomez is a retired educator who trained mentors at Pasadena ISD. Her family has farmed in Quemado Valley for generations."/>
-  <link rel="canonical" href={Astro.site}/>
-  <link rel="icon" href="/apple.png"/>
-</head>
-<body>
-  <header>
-    <a href="#diana" class="seal" aria-label="Diana Moses Gomez">
-      <svg viewBox="0 0 62 61" width="50" height="50" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M30 18Q16 10 8 20Q0 32 11 46M31 18Q48 9 55 23Q60 32 50 46M31 18Q32 8 40 5M29 12Q18 14 14 2Q26 1 29 12Z"/>
-        <path d="M31 56Q17 44 2 48L10 36Q21 32 31 43Q41 32 52 36L60 48Q45 44 31 56ZM31 43V56"/>
-      </svg>
-    </a>
-    <nav aria-label="Places">
-      <a href="#diana" aria-current="location">Diana</a>
-      <a href="#quemado">Quemado</a>
-      <a href="#mentoring">Pasadena</a>
-    </nav>
-  </header>
-  <main>
-    <div class="atlas" aria-hidden="true">
-      <div class="map valley">
-        <div class="drawing" set:html={valley}/>
-        <span class="place">Quemado</span>
-        <span class="country">México</span><span class="state">Texas</span>
-        <span class="river">Rio Grande</span>
-      </div>
-      <div class="map city">
-        <div class="drawing" set:html={town}/>
-        <span class="place">Pasadena</span>
-        <span class="ship">Houston Ship Channel</span>
-      </div>
-      <svg class="compass" width="75" height="100" viewBox="0 0 80 108" aria-hidden="true" fill="none" stroke="currentColor">
-        <path d="M36 14V3l8 11V3" stroke-width="1.75"/>
-        <circle cx="40" cy="59" r="23"/><circle cx="40" cy="59" r="28" stroke-dasharray="1 3.4"/>
-        {Array.from({length:4},(_,i)=><g transform={`rotate(${90*i} 40 59)`}><path d="M40 22l-6 31 6 6Z" fill="currentColor"/><path d="M40 22l6 31-6 6Z" fill="#faf3d8"/></g>)}
-      </svg>
+<Layout>
+  <div class="panorama">
+    <div class="sky" aria-hidden="true"></div>
+    <img src="/grove.webp" width="2400" height="800" alt="A view between rows of pecan trees, with an irrigation ditch running down the middle." fetchpriority="high"/>
+    <div class="front">
+      <p class="origin">Quemado Valley, Texas</p>
+      <h1>Diana <span><i>Moses</i> Gomez</span></h1>
+      <p class="opening">Diana grew up on a pecan farm a mile from the Rio Grande. Like her father and two of her sisters, she went into teaching.</p>
+      <a href="/diana/" class="start">Diana’s story <span aria-hidden="true">⟶</span></a>
     </div>
-    <article>
-      <section id="diana">
-        <h1>Diana<br/><i>Moses Gomez</i></h1>
-        <p class="opening">Diana’s family grows pecans in Quemado Valley. They’ve farmed there for generations.</p>
-        <p>At Pasadena ISD, Diana trained the mentors who taught new teachers. She’s retired now. In 2025, she wrote to Texas lawmakers about the drought back in Quemado.</p>
-        <a class="read" href="#quemado"><span aria-hidden="true">↓</span> Read Diana’s question</a>
-      </section>
-      <section id="quemado">
-        <p class="eyebrow">Quemado Valley, Texas</p>
-        <h2>“Where is Puerto Verde going to obtain water?”</h2>
-        <p>Puerto Verde planned to build about 300 homes just south of Quemado. By then, Diana wrote, farmers had gone three years without enough water to irrigate their crops. Some families had to haul water home.</p>
-        <p>She asked lawmakers to give people in Maverick County time to weigh in before moving ahead with House Bill 74, which would create a port authority for Puerto Verde.</p>
-        <a class="source" href={letter+'#page=5'}>Her comments, pages 5 and 6 <span aria-hidden="true">↗</span></a>
-        <a class="read" href="#mentoring"><span aria-hidden="true">↓</span> Pasadena ISD</a>
-      </section>
-      <section id="mentoring">
-        <p class="eyebrow">Pasadena, Texas</p>
-        <h2>Who taught the mentors?</h2>
-        <p>As a master mentor at Pasadena ISD, Diana trained experienced teachers to work one on one with colleagues just starting out.</p>
-        <p>In July 2009, a school board member asked how Pasadena ISD had found a training program at UC Santa Cruz. The meeting minutes record Pam Grossman’s answer.</p>
-        <blockquote>“Ms. Pam Grossman explained that Diana Gomez researched it and brought it forward.”</blockquote>
-        <a class="source" href={sources[1][1]}>Pasadena ISD minutes, page 51 <span aria-hidden="true">↗</span></a>
-        <p>By 2014, Diana was the district’s coordinator of mentoring. New teachers, mentors and master mentors were all using the New Teacher Center’s materials.</p>
-        <a class="read" href="#records"><span aria-hidden="true">↓</span> Read the records</a>
-      </section>
-    </article>
-  </main>
-  <footer id="records">
-    <div class="ending">
-      <h2>Inquiring minds<br/><i>want to know…</i></h2>
-      <a href="#diana">Back to Diana <span aria-hidden="true">↑</span></a>
-    </div>
-    <div class="records">
-      {sources.map(([title,link])=><a href={link}>{title}<span aria-hidden="true">↗</span></a>)}
-      <p>Maps drawn with <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html">U.S. Census Bureau TIGER/Line data</a> for Maverick and Harris counties. Waterways are widened for clarity.</p>
-    </div>
-  </footer>
+  </div>
   <script is:inline>
-    const atlas = document.querySelector('.atlas')
-    const links = [...document.querySelectorAll('nav a')]
-    const sections = [...document.querySelectorAll('section')]
-    const header = document.querySelector('header')
-    let pending = false
-    const update = () => {
-      pending = false
-      const rects = sections.map(s=>s.getBoundingClientRect())
-      const index = Math.max(0,rects.findLastIndex(r=>r.top < Math.max(innerHeight*.46, Math.min(innerHeight*.35,425)+92)))
-      if (atlas.dataset.scene!==String(index)){
-        atlas.dataset.scene = String(index)
-        links.forEach((link,i)=>i===index?link.setAttribute('aria-current','location'):link.removeAttribute('aria-current'))
-      }
-      header.classList.toggle('footer',rects[2].bottom<64)
-    }
-    function schedule(){ if (!pending){pending=true;requestAnimationFrame(update)} }
-    addEventListener('scroll',schedule,{passive:true})
-    addEventListener('resize',schedule)
-    addEventListener('pageshow',schedule)
-    update()
+    const pages = {mentoring:'/diana/#mentors', records:'/sources/', quemado:'/water/', family:'/family/', farm:'/farm/', roads:'/quemado/', amelia:'/quemado/#amelia', abdalla:'/quemado/#abdalla', moses:'/quemado/#moses'}
+    const id=location.hash.substring(1)
+    if (Object.hasOwn(pages,id)) location.replace(pages[id])
   </script>
-</body>
-</html>
+</Layout>

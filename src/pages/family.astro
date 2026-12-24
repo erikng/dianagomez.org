@@ -1,0 +1,54 @@
+---
+import Story from '../Story.astro'
+import {source} from '../records.js'
+import {Image} from 'astro:assets'
+import plate from '../branch.png'
+---
+<Story slug="family" description="Amelia and Abdalla Moses raised six children in Quemado Valley. Their work took them into Texas classrooms, the skies over Del Rio and the federal courts.">
+  <Fragment slot="heading">Amelia’s<br/><i>flowers</i></Fragment>
+  <Fragment slot="art">
+    <svg width="0" height="0" focusable="false">
+      <defs>
+        <filter id="ink" color-interpolation-filters="sRGB">
+          <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -5 0 0 0 3.7"/>
+        </filter>
+      </defs>
+    </svg>
+    <Image src={plate} class="branch" alt="" width={760} quality={88} loading="eager"/>
+  </Fragment>
+  <Fragment slot="index">
+    <a href="#flowers">The portrait</a>
+    <a href="#teachers">The teachers</a>
+    <a href="#pilot">Henry’s flight hours</a>
+    <a href="#del-rio">The courthouse</a>
+  </Fragment>
+  <section id="flowers">
+    <p>When Houston artist Tim Byram came to photograph Judge Alia Moses for her portrait, she had a few things in her office she wanted him to paint.</p>
+    <p>One was a flag that had belonged to John H. Wood Jr., the federal judge whose name was on the San Antonio courthouse. Another was a chair that had been in the U.S. Attorney’s Office since 1903. The flowers were from her mother, Amelia.</p>
+    <p>Alia is the youngest of the six children Amelia and Abdalla Moses raised on their pecan farm in Quemado. She was the first in the family to go to law school. By the time she got to college, though, the women in her family had a long history at Texas Woman’s University in Denton.</p>
+    <p>In 2022, when the alumni association honored her, Alia began counting them off. Three aunts. Four sisters. Then she went back a generation.</p>
+    <blockquote>“…even my mother earned 3 hours of credit from TWU many, many years ago when she received her GED.”</blockquote>
+  </section>
+  <section id="teachers">
+    <h2>Two names in a book</h2>
+    <p>Abdalla taught school as well as farming pecans. Three of his daughters became educators. Diana trained mentors in Pasadena. Her twin, Deania, and their sister Lilia taught in Eagle Pass. Years later, one of the girls they’d taught put their names in the back of her first novel.</p>
+    <p>Guadalupe García McCall grew up in Eagle Pass after moving across the border from Piedras Negras. As an adult she taught in San Antonio for twenty-four years. She began writing poems for her students. Those poems grew into <a href={source('book')}><i>Under the Mesquite</i></a>, a novel in verse about the eldest of eight children, a girl named Lupita who writes poetry under a mesquite tree while her mother is ill.</p>
+    <p>McCall thanked her Eagle Pass teachers in the acknowledgments. In <a href={source('bookInt',4)}>an interview</a>, she recalled a graduation present from a teacher she called “Ms. Moses, my mentor and math teacher.”</p>
+    <blockquote>“I’ll never forget that she gave me a Writer’s Digest book for my high school graduation.”</blockquote>
+    <p>In 2012, McCall won the Pura Belpré Award for <i>Under the Mesquite</i>.</p>
+  </section>
+  <section id="pilot">
+    <h2>Henry’s flight hours</h2>
+    <p>In the May 4, 2000, edition of <i>The Brackett News</i>, a photograph of six pilots ran with an account of a ceremony in the Del Rio Sector of the U.S. Border Patrol. Together the six had flown nearly 18,000 hours without an accident. The chief patrol agent, Paul M. Berg, presented each man with a certificate.</p>
+    <p>One of the names under the photograph was Henry Moses, Diana’s brother. The newspaper printed the individual totals alongside their names. Henry’s came to 2,591 hours.</p>
+    <p>Twenty-two years later his name turned up in the local paper again. He’d just won a seat on the board of the water district where his father had served. The district was drawing up an emergency plan. At a meeting that June, the board president reckoned they could keep going for about three months at the rate they were using water.</p>
+  </section>
+  <section id="del-rio">
+    <h2>Back in Del Rio</h2>
+    <p>Alia had been practicing law in Austin for only a few years when she got the chance to help open the U.S. Attorney’s Office in Del Rio in 1990. Seven years later she became a federal magistrate judge. On November 18, 2002, she took the oath as the first woman to serve as a U.S. district judge in the Western District of Texas. She was also the first district judge to live in the Del Rio Division.</p>
+    <p>Twenty years to the day after that oath, Alia became the district’s first woman chief judge. The following day, some thirty former and current law clerks and staff members gathered to celebrate with her.</p>
+    <p>One of them, Luke Rizzo, had spent eighteen months as her clerk before going on to work as a federal prosecutor in Las Cruces. Liliana Sánchez had met Alia by chance when the judge visited her law school in Dallas. After graduation she went to Del Rio to work for her. She told an interviewer what it meant to be on the other side of the courtroom door, hearing how a judge thought through a case.</p>
+    <blockquote>“It’s like a mentorship for life.”</blockquote>
+    <p>The original portrait hangs in the Hall of Chiefs at the federal courthouse in San Antonio. In November 2026, lawyers in Del Rio gathered to celebrate a copy for their own courthouse. Amelia’s flowers made the trip, too.</p>
+  </section>
+</Story>

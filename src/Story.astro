@@ -1,0 +1,63 @@
+---
+import Layout from './Layout.astro'
+import {chapters,source} from './records.js'
+const {slug,description}=Astro.props
+const i=chapters.findIndex(c=>c.slug===slug)
+const {title,place,refs}=chapters[i]
+const next=chapters[i+1]
+---
+<Layout slug={slug} title={title} description={description}>
+  <article class="story">
+    <div class="intro">
+      <div class="art" aria-hidden="true"><slot name="art"/></div>
+      <div class="dateline">{place}</div>
+      <h1><slot name="heading"/></h1>
+    </div>
+    <div class="manuscript">
+      <div class="margin">
+        <div class="inside">
+          <div class="number" aria-hidden="true">{['I','II','III','IV'][i]}</div>
+          <nav aria-label="In this story">
+            <slot name="index"/>
+            <a href="#notes">Notes</a>
+          </nav>
+        </div>
+      </div>
+      <div class="body-copy">
+        <slot/>
+        <div class="endmark" aria-hidden="true">❦</div>
+        <details id="notes" class="notes">
+          <summary>Notes &amp; sources</summary>
+          <ol>
+            {refs.map(([key,label,note,page])=><li><a href={source(key,page)}>{label}</a> {note}</li>)}
+          </ol>
+          <a href="/sources/">Family notes and full bibliography</a>
+        </details>
+      </div>
+    </div>
+  </article>
+  <footer class="nextstory">
+    <a href={'/'+next.slug+'/'}>{next.title} <span aria-hidden="true">⟶</span></a>
+  </footer>
+  <script>
+    const rail = document.querySelectorAll('.inside a')
+    const sections = Array.from(rail, a=>document.querySelector(a.getAttribute('href')))
+    const notes = document.getElementById('notes')
+    function track(){
+      const i = Math.max(0,sections.findLastIndex(e=>e.getBoundingClientRect().top<innerHeight*.37))
+      rail.forEach((a,j)=>{
+        if(i===j)a.setAttribute('aria-current','location')
+        else a.removeAttribute('aria-current')
+      })
+    }
+    function openNotes(){
+      if(location.hash==='#notes')notes.open=true
+    }
+    rail[rail.length-1].addEventListener('click',()=>{notes.open=true})
+    addEventListener('hashchange',openNotes)
+    addEventListener('scroll',track,{passive:true})
+    addEventListener('resize',track)
+    openNotes()
+    track()
+  </script>
+</Layout>

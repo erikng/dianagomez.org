@@ -1,0 +1,34 @@
+---
+import Layout from '../Layout.astro'
+import {chapters,source} from '../records.js'
+---
+<Layout slug="sources" title="Sources and family notes" description="Family recollections, local newspapers, school board minutes, maps and public records from Quemado Valley, Eagle Pass and Pasadena.">
+  <div class="library">
+    <h1>Sources <i>&amp; family notes</i></h1>
+    <div class="group first" id="recollections">
+      <h2>Family history</h2>
+      <div class="memo">
+        <p>The account of Henry’s arrival at Ellis Island at seventeen, his work as a cowboy in Argentina and his marriage to Lilia in Mexico comes from the family. They trace the name Moses to the difficulty of spelling his Arabic name in English. The <a href={source('arrival')}>National Park Service</a> explains that inspectors worked from passenger lists the shipping companies prepared before departure.</p>
+        <p>The family recognizes both Hamid and Henry in the Dimmit County birth index. Diana’s grandmother went by Lilia once she crossed into Texas. To her grandchildren she was Abuelita Lilia.</p>
+        <p>The family supplied the name Moses Pecan Farm and the history of the roads honoring Amelia and Abdalla. The county uses both Amelia Street and First Street. Diana’s family calls it Amelia Road.</p>
+        <p>Diana’s family remembers her work as a master mentor and confirmed that her brother Henry was the Del Rio pilot. Her twin, Deania, and their sister Lilia taught Guadalupe García McCall in Eagle Pass. The acknowledgments in <i>Under the Mesquite</i> give Deania’s name as Diana. In a separate interview, McCall remembers a graduation present from Ms. Moses without giving her first name.</p>
+      </div>
+    </div>
+    {chapters.map(c=><div class="group" id={c.slug}>
+      <h2><a href={'/'+c.slug+'/'}>{c.title}</a></h2>
+      <ol>
+        {c.refs.map(([key,label,note,page])=><li><a href={source(key,page)}>{label}</a><p>{note}</p></li>)}
+      </ol>
+    </div>)}
+    <div class="group" id="art">
+      <h2>Illustrations &amp; maps</h2>
+      <div class="memo">
+        <p><a href={source('plate')}>Pecan branch and fruit</a> from François André Michaux’s botanical atlas, 1812.</p>
+        <p><a href={source('schutt')}>Pecans</a> by Ellen Isham Schutt, c. 1904–1914. U.S. Department of Agriculture Pomological Watercolor Collection. Special Collections, National Agricultural Library, Beltsville, MD 20705.</p>
+        <p>U.S. Census Bureau, TIGER/Line, 2025. <a href={source('geodata')}>Maverick County</a>, <a href="https://www2.census.gov/geo/tiger/TIGER2025/ROADS/tl_2025_48201_roads.zip">Harris County roads</a> and <a href="https://www2.census.gov/geo/tiger/TIGER2025/AREAWATER/tl_2025_48201_areawater.zip">Harris County waterways</a>. ZIP files.</p>
+        <p>Apple and book from Diana’s original site.</p>
+      </div>
+    </div>
+  </div>
+  <footer class="nextstory"><a href="/">Diana <i>Moses</i> Gomez <span aria-hidden="true">⟶</span></a></footer>
+</Layout>
